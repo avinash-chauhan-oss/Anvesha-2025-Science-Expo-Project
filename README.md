@@ -17,9 +17,9 @@ A novel hybrid machine learning protocol that combines classical dimensionality 
 Classical machine learning struggles at the quantum scale. This project proposes and implements a **Classical-Quantum Hybrid Classifier** that fuses the best of both paradigms:
 
 1. **Classical pre-processing** extracts structure from high-dimensional data using PCA and K-Means clustering.
-2. **Quantum measurement** uses a parameterized quantum circuit to measure fidelity (state overlap) between an input and reference centroids.
+2. **Quantum measurement** uses a parameterised quantum circuit to measure fidelity (state overlap) between an input and reference centroids.
 
-The protocol replaces the classical distance metric with a **quantum fidelity score** derived from a UUt circuit architecture, enabling a geometrically richer similarity measure.
+The protocol replaces the classical distance metric with a **quantum fidelity score** derived from a `UU†` circuit architecture, enabling a geometrically richer similarity measure.
 
 ---
 
@@ -30,10 +30,10 @@ The protocol replaces the classical distance metric with a **quantum fidelity sc
 - **K-Means Clustering** identifies representative centroids for each class label.
 
 ### Step 2 — Quantum State Encoding
-Each data point and its corresponding class centroid are encoded as normalized quantum states using **amplitude encoding**.
+Each data point and its corresponding class centroid are encoded as normalised quantum states using **amplitude encoding**.
 
-### Step 3 — UUt Circuit & Fidelity Measurement
-A parameterized quantum circuit `U` encodes the data state. The circuit then applies `U†` (conjugate transpose) to the reference state. The probability of measuring the `|0⟩` state corresponds directly to the **fidelity** (state overlap):
+### Step 3 — UU† Circuit & Fidelity Measurement
+A parameterised quantum circuit `U` encodes the data state. The circuit then applies `U†` (conjugate transpose) to the reference state. The probability of measuring the `|0⟩` state corresponds directly to the **fidelity** (state overlap):
 
 $$F(|\psi\rangle, |\phi\rangle) = |\langle \phi | \psi \rangle|^2$$
 
@@ -51,7 +51,7 @@ The data point is assigned to the class whose centroid yields the highest quantu
 | Quantum Circuits | [PennyLane](https://pennylane.ai/) |
 | Classical ML | [Scikit-learn](https://scikit-learn.org/) |
 | Numerical Computing | [NumPy](https://numpy.org/) |
-| Visualization | [Matplotlib](https://matplotlib.org/) |
+| Visualisation | [Matplotlib](https://matplotlib.org/) |
 
 ---
 
@@ -65,9 +65,8 @@ The hybrid classifier demonstrates competitive accuracy against purely classical
 
 ```
 Anvesha-2025-Science-Expo-Project/
-├── notebooks/          # Jupyter notebooks with full implementation
-├── src/                # Core circuit and classifier modules
-├── data/               # Benchmark datasets
+├── Classical_Quantum_Hybrid_Classifier.ipynb   # Full implementation & experiments
+├── LICENSE
 └── README.md
 ```
 
