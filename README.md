@@ -1,25 +1,23 @@
 # Classical-Quantum Hybrid Classifier
 
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
-[![PennyLane](https://img.shields.io/badge/Framework-PennyLane-blueviolet.svg)](https://pennylane.ai/)
+[![Qiskit](https://img.shields.io/badge/Framework-Qiskit-6929C4.svg)](https://www.ibm.com/quantum/qiskit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Anvesha 2025](https://img.shields.io/badge/Anvesha-2025_Science_Expo-orange.svg)]()
 
 > **Anvesha 2025 Science Expo** | IISER Thiruvananthapuram
 > **Authors:** Debashis Saikia & Avinash Chauhan
 
-A novel hybrid machine learning protocol that combines classical dimensionality reduction with quantum state-overlap measurement for non-linear classification tasks.
+A small experiment that combines classical dimensionality reduction with a quantum circuit that measures how similar two data points are. It runs on a simulator.
 
 ---
 
 ## Overview
 
-Classical machine learning struggles at the quantum scale. This project proposes and implements a **Classical-Quantum Hybrid Classifier** that fuses the best of both paradigms:
+1. **Classical step:** PCA and K-Means turn the data into a few numbers per sample and two cluster centres.
+2. **Quantum step:** a circuit `U` loads a sample, and the inverse circuit `U†` loads a cluster centre. The more often all qubits return to 0, the closer the two are.
 
-1. **Classical pre-processing** extracts structure from high-dimensional data using PCA and K-Means clustering.
-2. **Quantum measurement** uses a parameterised quantum circuit to measure fidelity (state overlap) between an input and reference centroids.
-
-The protocol replaces the classical distance metric with a **quantum fidelity score** derived from a `UU†` circuit architecture, enabling a geometrically richer similarity measure.
+The data is a set of medical transcriptions (`mtsamples.csv`, not included here), split by whether the text mentions diabetes.
 
 ---
 
@@ -27,20 +25,20 @@ The protocol replaces the classical distance metric with a **quantum fidelity sc
 
 ### Step 1 — Classical Preprocessing
 - **PCA** reduces input data to a lower-dimensional representation.
-- **K-Means Clustering** identifies representative centroids for each class label.
+- **K-Means Clustering** gives two centroids.
 
 ### Step 2 — Quantum State Encoding
-Each data point and its corresponding class centroid are encoded as normalised quantum states using **amplitude encoding**.
+The PCA values are used as rotation angles in the circuit (**angle encoding**).
 
 ### Step 3 — UU† Circuit & Fidelity Measurement
-A parameterised quantum circuit `U` encodes the data state. The circuit then applies `U†` (conjugate transpose) to the reference state. The probability of measuring the `|0⟩` state corresponds directly to the **fidelity** (state overlap):
+The circuit `U` encodes the sample and `U†` then encodes the centroid in reverse. The probability of measuring all zeros estimates the **fidelity** (state overlap):
 
 $$F(|\psi\rangle, |\phi\rangle) = |\langle \phi | \psi \rangle|^2$$
 
-High fidelity → same class. Low fidelity → different class.
+High fidelity means the two states are similar.
 
 ### Step 4 — Classification
-The data point is assigned to the class whose centroid yields the highest quantum fidelity score.
+The sample is assigned to the centroid with the higher score.
 
 ---
 
@@ -48,7 +46,7 @@ The data point is assigned to the class whose centroid yields the highest quantu
 
 | Component | Tool |
 |-----------|------|
-| Quantum Circuits | [PennyLane](https://pennylane.ai/) |
+| Quantum Circuits | [Qiskit](https://www.ibm.com/quantum/qiskit) and Qiskit Aer (simulator) |
 | Classical ML | [Scikit-learn](https://scikit-learn.org/) |
 | Numerical Computing | [NumPy](https://numpy.org/) |
 | Visualisation | [Matplotlib](https://matplotlib.org/) |
@@ -57,7 +55,12 @@ The data point is assigned to the class whose centroid yields the highest quantu
 
 ## Results
 
-The hybrid classifier demonstrates competitive accuracy against purely classical baselines on benchmark datasets, with the quantum fidelity metric providing improved separation in non-linearly separable feature spaces.
+This is an early experiment, and its results do not show an advantage over classical models.
+
+- The notebook reports 98% agreement with the **K-Means cluster labels** on 50 samples. In that sample one cluster has only a single member, so always choosing the larger cluster would also give 98%.
+- The classical models in the notebook (47% to 81% accuracy) are tested on a different task, the actual diabetes labels, so the two sets of numbers cannot be compared.
+
+A fair test would train and score both approaches on the same labels with balanced classes.
 
 ---
 
